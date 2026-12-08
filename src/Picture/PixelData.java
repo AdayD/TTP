@@ -21,7 +21,6 @@ public class PixelData {
         ByteArrayOutputStream picInfo = new ByteArrayOutputStream();
         //System.out.println("[RES] " + height_total + " " + width_total);
         int acInfo = 0;
-        int cBytesInfo = 0;
 
         for ( int height = 0; height < height_total; height++) {
             ByteArrayOutputStream row = new ByteArrayOutputStream();
