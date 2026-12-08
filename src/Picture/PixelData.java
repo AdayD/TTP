@@ -3,7 +3,7 @@ package Picture;
 import java.io.*;
 
 public class PixelData {
-
+    private static final byte EOF_MARKER = (byte) 0xFF;
     /**
      * USED FOR TESTING!!!
      * Makes a full white picture
@@ -18,6 +18,7 @@ public class PixelData {
      * @throws IOException
      */
     public byte[] makeTestPicture(int height_total, int width_total, byte[] info) throws IOException {
+
         ByteArrayOutputStream picInfo = new ByteArrayOutputStream();
         //System.out.println("[RES] " + height_total + " " + width_total);
         int acInfo = 0;
@@ -27,28 +28,28 @@ public class PixelData {
 
             for ( int width = 0; width < width_total; width++) {
 
-                if(acInfo < info.length) { // NEED A BETTER WAY TO DO THIS!!!
-
+                if(acInfo < info.length) {
                     row.write(info[acInfo]); // B
                     acInfo++;
 
                     if (acInfo < info.length) {
                         row.write(info[acInfo]); // G
                     } else {
-                        row.write(254);
+                        row.write(EOF_MARKER);
                     }
                     acInfo++;
 
                     if (acInfo < info.length) {
                         row.write(info[acInfo]); // R
                     } else {
-                        row.write(254);
+                        row.write(EOF_MARKER);
                     }
+                    acInfo++;
 
                 } else { // THE FILE ENDED
-                    row.write(254);
-                    row.write(254);
-                    row.write(254);
+                    row.write(EOF_MARKER);
+                    row.write(EOF_MARKER);
+                    row.write(EOF_MARKER);
                 }
             }
 
