@@ -39,9 +39,8 @@ public class FileData {
     /**
      * For bytes
      * @return Byte array with file content
-     * @throws IOException
      */
-    public byte[] readBytes() throws IOException {
+    public byte[] readBytes() {
         // https://howtodoinjava.com/java/io/read-file-content-into-byte-array/
         byte[] content;
 

@@ -85,8 +85,6 @@ public class MakePicture {
             } else {
                 System.out.println(plainText);
             }
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

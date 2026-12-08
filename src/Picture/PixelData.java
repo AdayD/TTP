@@ -4,21 +4,8 @@ import java.io.*;
 
 public class PixelData {
     private static final byte EOF_MARKER = (byte) 0xFF;
-    /**
-     * USED FOR TESTING!!!
-     * Makes a full white picture
-     * TO DO
-     *  - Change to a while (Use EOF or line == null)
-     *      // Maybe first get h_t and w_t from file and modify current version for when file size its odd -> 10684431 / 2 = 5.342.215,5 CANT BE ,5!!!! :(
-     *      // Add a complete new row to fix it? -> GET FILE SIZE -> CHECK DIVISION -> IF NEEDED ADD ONE MORE TO HEIGHT
-     *  - Use FileData to write the contents of a file
-     * @param height_total
-     * @param width_total
-     * @return
-     * @throws IOException
-     */
-    public byte[] makeTestPicture(int height_total, int width_total, byte[] info) throws IOException {
 
+    public byte[] makeTestPicture(int height_total, int width_total, byte[] info) throws IOException {
         ByteArrayOutputStream picInfo = new ByteArrayOutputStream();
         //System.out.println("[RES] " + height_total + " " + width_total);
         int acInfo = 0;
@@ -27,7 +14,6 @@ public class PixelData {
             ByteArrayOutputStream row = new ByteArrayOutputStream();
 
             for ( int width = 0; width < width_total; width++) {
-
                 if(acInfo < info.length) {
                     row.write(info[acInfo]); // B
                     acInfo++;
