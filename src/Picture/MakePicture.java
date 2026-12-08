@@ -33,6 +33,7 @@ public class MakePicture {
     }
 
     private void setPicSize(long size) {
+        size = (size + 2) / 3;
         this.WIDTH_TOTAL = (int) Math.ceil(Math.sqrt(size));
         this.HEIGHT_TOTAL = (int) Math.ceil((double) size / this.WIDTH_TOTAL);
     }
