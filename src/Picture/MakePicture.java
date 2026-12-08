@@ -9,7 +9,7 @@ public class MakePicture {
      *  Read Files
      *  Encode to picture
      */
-    private File fileToRead;
+    private final File FILE_TO_READ;
     private byte[] info;
 
     /* TO DO
@@ -20,11 +20,11 @@ public class MakePicture {
     PixelData pd = new PixelData();
     FileData fd = new FileData();
 
-    public MakePicture(File fileToRead) {
-        this.fileToRead = fileToRead;
+    public MakePicture(File FILE_TO_READ) {
+        this.FILE_TO_READ = FILE_TO_READ;
 
         try {
-            setPicSize(this.fileToRead.length());
+            setPicSize(this.FILE_TO_READ.length());
             readFile();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -71,7 +71,7 @@ public class MakePicture {
      * If it's a binary file it will get an error and try to read the bytes instead
      */
     public void readFile() throws IOException {
-        fd.fileSetter(this.fileToRead);
+        fd.fileSetter(this.FILE_TO_READ);
 
         try {
             List<String> plainText = fd.readText();
