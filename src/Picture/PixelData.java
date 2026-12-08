@@ -19,30 +19,42 @@ public class PixelData {
      */
     public byte[] makeTestPicture(int height_total, int width_total, byte[] info) throws IOException {
         ByteArrayOutputStream picInfo = new ByteArrayOutputStream();
-        System.out.println("[RES] " + height_total + " " + width_total);
-        int cInfo = 0;
+        //System.out.println("[RES] " + height_total + " " + width_total);
+        int acInfo = 0;
+        int cBytesInfo = 0;
 
         for ( int height = 0; height < height_total; height++) {
             ByteArrayOutputStream row = new ByteArrayOutputStream();
 
             for ( int width = 0; width < width_total; width++) {
 
-                if(cInfo < info.length) { // NEED A BETTER WAY TO DO THIS!!!
-                    row.write(info[cInfo]);
-                    row.write(0);
-                    row.write(0);
-                } else {
-                    System.out.println("yay");
+                if(acInfo < info.length) { // NEED A BETTER WAY TO DO THIS!!!
+
+                    row.write(info[acInfo]); // B
+                    acInfo++;
+
+                    if (acInfo < info.length) {
+                        row.write(info[acInfo]); // G
+                    } else {
+                        row.write(254);
+                    }
+                    acInfo++;
+
+                    if (acInfo < info.length) {
+                        row.write(info[acInfo]); // R
+                    } else {
+                        row.write(254);
+                    }
+
+                } else { // THE FILE ENDED
                     row.write(254);
                     row.write(254);
                     row.write(254);
                 }
-                cInfo++;
             }
 
             // Padding BMP -> AI CODE
             int padding = (4 - (width_total * 3) % 4) % 4; // BMP NEEDS THE ROW TO BE MULTIPLE OF 4
-            System.out.println(padding);
 
             for (int i = 0; i < padding; i++) {
                 row.write(0);
